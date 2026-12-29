@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
@@ -18,7 +19,8 @@ import android.widget.TextView;
 
 /** Настройки ZENX OS. */
 public class SettingsActivity extends Activity {
-
+    private static final String BUILDS_URL =
+            "https://github.com/danbobrov2013-prog/danyaos/actions";
     private SharedPreferences prefs;
 
     @Override
@@ -56,9 +58,7 @@ public class SettingsActivity extends Activity {
             choice.setId(View.generateViewId());
             choice.setTag(count);
             columns.addView(choice);
-            if (Prefs.columns(this) == count) {
-                columns.check(choice.getId());
-            }
+            if (Prefs.columns(this) == count) columns.check(choice.getId());
         }
         columns.setOnCheckedChangeListener((group, checkedId) -> {
             View selected = group.findViewById(checkedId);
@@ -67,6 +67,21 @@ public class SettingsActivity extends Activity {
             }
         });
         displayCard.addView(columns);
+
+        displayCard.addView(sectionTitle(R.string.settings_icon_size));
+        RadioGroup iconSizes = new RadioGroup(this);
+        iconSizes.setOrientation(RadioGroup.HORIZONTAL);
+        addChoice(iconSizes, R.string.icon_small, Prefs.ICON_SMALL);
+        addChoice(iconSizes, R.string.icon_medium, Prefs.ICON_MEDIUM);
+        addChoice(iconSizes, R.string.icon_large, Prefs.ICON_LARGE);
+        checkTag(iconSizes, prefs.getInt(Prefs.ICON_SIZE, Prefs.ICON_MEDIUM));
+        iconSizes.setOnCheckedChangeListener((group, checkedId) -> {
+            View selected = group.findViewById(checkedId);
+            if (selected != null && selected.getTag() instanceof Integer) {
+                prefs.edit().putInt(Prefs.ICON_SIZE, (Integer) selected.getTag()).apply();
+            }
+        });
+        displayCard.addView(iconSizes);
         displayCard.addView(toggle(R.string.settings_date, Prefs.SHOW_DATE, true));
         displayCard.addView(toggle(R.string.settings_battery, Prefs.SHOW_BATTERY, true));
         root.addView(displayCard, params(-1, -2));
@@ -75,32 +90,33 @@ public class SettingsActivity extends Activity {
         appearanceCard.addView(sectionTitle(R.string.settings_accent));
         RadioGroup accents = new RadioGroup(this);
         accents.setOrientation(RadioGroup.VERTICAL);
-        addAccent(accents, R.string.accent_cyan, Prefs.ACCENT_CYAN);
-        addAccent(accents, R.string.accent_violet, Prefs.ACCENT_VIOLET);
-        addAccent(accents, R.string.accent_green, Prefs.ACCENT_GREEN);
-        int selectedAccent = prefs.getInt(Prefs.ACCENT, Prefs.ACCENT_CYAN);
-        for (int i = 0; i < accents.getChildCount(); i++) {
-            View child = accents.getChildAt(i);
-            if (child.getTag() instanceof Integer
-                    && (Integer) child.getTag() == selectedAccent) {
-                accents.check(child.getId());
-                break;
-            }
-        }
+        addChoice(accents, R.string.accent_cyan, Prefs.ACCENT_CYAN);
+        addChoice(accents, R.string.accent_violet, Prefs.ACCENT_VIOLET);
+        addChoice(accents, R.string.accent_green, Prefs.ACCENT_GREEN);
+        checkTag(accents, prefs.getInt(Prefs.ACCENT, Prefs.ACCENT_CYAN));
         accents.setOnCheckedChangeListener((group, checkedId) -> {
             View selected = group.findViewById(checkedId);
             if (selected != null && selected.getTag() instanceof Integer) {
                 prefs.edit().putInt(Prefs.ACCENT, (Integer) selected.getTag()).apply();
+                tintChoices(group);
             }
         });
         appearanceCard.addView(accents);
         root.addView(appearanceCard, params(-1, -2));
 
+        LinearLayout updatesCard = card();
+        updatesCard.addView(sectionTitle(R.string.settings_updates));
+        updatesCard.addView(text(getString(R.string.settings_updates_note), 13,
+                Color.rgb(179, 179, 195)));
+        Button download = actionButton(R.string.settings_download_update);
+        download.setOnClickListener(v -> openBuilds());
+        updatesCard.addView(download);
+        root.addView(updatesCard, params(-1, -2));
+
         LinearLayout systemCard = card();
         systemCard.addView(sectionTitle(R.string.settings_system_section));
-        TextView optimization = text(getString(R.string.settings_optimization_note), 13,
-                Color.rgb(179, 179, 195));
-        systemCard.addView(optimization);
+        systemCard.addView(text(getString(R.string.settings_optimization_note), 13,
+                Color.rgb(179, 179, 195)));
         Button system = actionButton(R.string.settings_system);
         system.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_SETTINGS)));
         systemCard.addView(system);
@@ -116,11 +132,40 @@ public class SettingsActivity extends Activity {
         setContentView(scroll);
     }
 
-    private void addAccent(RadioGroup group, int label, int value) {
+    private void openBuilds() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BUILDS_URL)));
+        } catch (Exception ignored) {
+            // Ничего не делаем, если на устройстве нет приложения для открытия ссылок.
+        }
+    }
+
+    private void addChoice(RadioGroup group, int label, int value) {
         RadioButton choice = radio(getString(label));
         choice.setId(View.generateViewId());
         choice.setTag(value);
         group.addView(choice);
+    }
+
+    private void checkTag(RadioGroup group, int value) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child.getTag() instanceof Integer && (Integer) child.getTag() == value) {
+                group.check(child.getId());
+                break;
+            }
+        }
+    }
+
+    private void tintChoices(RadioGroup group) {
+        int tint = Prefs.accentColor(this);
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child instanceof RadioButton) {
+                ((RadioButton) child).setButtonTintList(
+                        android.content.res.ColorStateList.valueOf(tint));
+            }
+        }
     }
 
     private CheckBox toggle(int label, String key, boolean defaultValue) {
@@ -140,9 +185,9 @@ public class SettingsActivity extends Activity {
         RadioButton button = new RadioButton(this);
         button.setText(label);
         button.setTextColor(Color.WHITE);
-        button.setTextSize(15);
+        button.setTextSize(14);
         button.setButtonTintList(android.content.res.ColorStateList.valueOf(Prefs.accentColor(this)));
-        button.setPadding(0, dp(4), dp(12), dp(4));
+        button.setPadding(0, dp(4), dp(10), dp(4));
         return button;
     }
 
