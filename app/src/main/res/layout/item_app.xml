@@ -13,7 +13,8 @@
         android:id="@+id/app_icon"
         android:layout_width="52dp"
         android:layout_height="52dp"
-        android:contentDescription="@null" />
+        android:contentDescription="@null"
+        android:scaleType="fitCenter" />
 
     <TextView
         android:id="@+id/app_label"
@@ -29,5 +30,4 @@
         android:shadowRadius="3"
         android:textColor="@color/text_primary"
         android:textSize="11sp" />
-
 </LinearLayout>
