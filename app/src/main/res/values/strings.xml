@@ -31,6 +31,6 @@
     <string name="settings_system">Открыть настройки Android</string>
     <string name="settings_reset">Сбросить настройки ZENX OS</string>
     <string name="settings_updates">Обновления ZENX OS</string>
-    <string name="settings_updates_note">Здесь доступны сборки проекта. Открой страницу загрузок, выбери последний APK в разделе Artifacts и установи его. Android может запросить разрешение на установку приложений из этого источника.</string>
-    <string name="settings_download_update">Открыть загрузки APK</string>
+    <string name="settings_updates_note">Последняя сборка публикуется в Releases автоматически после успешной сборки. Открой страницу релиза и скачай ZENX-OS.apk. Для установки поверх старой версии APK должен иметь ту же подпись; иначе Android предложит удалить предыдущую версию.</string>
+    <string name="settings_download_update">Скачать последнюю версию</string>
 </resources>
