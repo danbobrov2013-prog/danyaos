@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="scrim">#101018</color>
+    <color name="panel">#66000000</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="accent">#7FD1FF</color>
+    <color name="ic_launcher_background">#101018</color>
+</resources>
