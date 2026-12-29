@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OrbitOS"
+rootProject.name = "ZENX OS"
 include ':app'
