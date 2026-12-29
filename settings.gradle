@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DanyaOS"
+rootProject.name = "OrbitOS"
 include ':app'

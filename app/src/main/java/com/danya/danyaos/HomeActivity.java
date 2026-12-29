@@ -6,7 +6,6 @@ import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
 import android.text.format.DateFormat;
 import android.view.View;
 import android.widget.TextView;
@@ -27,6 +26,7 @@ public class HomeActivity extends Activity implements AppAdapter.Listener {
     private TextView batteryView;
     private TextView statusView;
     private AppAdapter adapter;
+    private GridLayoutManager layoutManager;
 
     private final Handler ticker = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
@@ -48,7 +48,8 @@ public class HomeActivity extends Activity implements AppAdapter.Listener {
         statusView = findViewById(R.id.home_status);
 
         RecyclerView grid = findViewById(R.id.app_grid);
-        grid.setLayoutManager(new GridLayoutManager(this, 4));
+        layoutManager = new GridLayoutManager(this, Prefs.columns(this));
+        grid.setLayoutManager(layoutManager);
         adapter = new AppAdapter(this, this);
         grid.setAdapter(adapter);
 
@@ -56,14 +57,17 @@ public class HomeActivity extends Activity implements AppAdapter.Listener {
                 startActivity(new Intent(this, AppDrawerActivity.class)));
 
         findViewById(R.id.btn_settings).setOnClickListener(v ->
-                startActivity(new Intent(Settings.ACTION_SETTINGS)));
-
-        updateStatus();
+                startActivity(new Intent(this, SettingsActivity.class)));
     }
 
     @Override
     protected void onStart() {
         super.onStart();
+        layoutManager.setSpanCount(Prefs.columns(this));
+        dateView.setVisibility(
+                Prefs.get(this).getBoolean(Prefs.SHOW_DATE, true) ? View.VISIBLE : View.GONE);
+        batteryView.setVisibility(
+                Prefs.get(this).getBoolean(Prefs.SHOW_BATTERY, true) ? View.VISIBLE : View.GONE);
         ticker.post(tick);
         statusView.setText(R.string.loading);
         statusView.setVisibility(View.VISIBLE);

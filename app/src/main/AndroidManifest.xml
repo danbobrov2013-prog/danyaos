@@ -38,5 +38,10 @@
             android:theme="@style/Theme.DanyaOS.Drawer"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.DanyaOS.Drawer" />
+
     </application>
 </manifest>

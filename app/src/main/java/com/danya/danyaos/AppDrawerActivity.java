@@ -31,7 +31,7 @@ public class AppDrawerActivity extends Activity implements AppAdapter.Listener {
         statusView = findViewById(R.id.drawer_status);
 
         RecyclerView grid = findViewById(R.id.drawer_grid);
-        grid.setLayoutManager(new GridLayoutManager(this, 4));
+        grid.setLayoutManager(new GridLayoutManager(this, Prefs.columns(this)));
         adapter = new AppAdapter(this, this);
         grid.setAdapter(adapter);
 
