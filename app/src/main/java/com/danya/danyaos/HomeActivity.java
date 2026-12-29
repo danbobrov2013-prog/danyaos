@@ -33,7 +33,8 @@ public class HomeActivity extends Activity implements AppAdapter.Listener {
         @Override
         public void run() {
             updateStatus();
-            ticker.postDelayed(this, 1000L);
+            // Часы не показывают секунды, поэтому обновлять интерфейс каждую секунду незачем.
+            ticker.postDelayed(this, 30_000L);
         }
     };
 
@@ -68,7 +69,12 @@ public class HomeActivity extends Activity implements AppAdapter.Listener {
                 Prefs.get(this).getBoolean(Prefs.SHOW_DATE, true) ? View.VISIBLE : View.GONE);
         batteryView.setVisibility(
                 Prefs.get(this).getBoolean(Prefs.SHOW_BATTERY, true) ? View.VISIBLE : View.GONE);
-        ticker.post(tick);
+        int accent = Prefs.accentColor(this);
+        clockView.setTextColor(accent);
+        batteryView.setTextColor(accent);
+        ticker.removeCallbacks(tick);
+        updateStatus();
+        ticker.postDelayed(tick, 30_000L);
         statusView.setText(R.string.loading);
         statusView.setVisibility(View.VISIBLE);
         AppsRepository.load(this, this::onAppsReady);
@@ -95,7 +101,6 @@ public class HomeActivity extends Activity implements AppAdapter.Listener {
 
     private void updateStatus() {
         Date now = new Date();
-
         clockView.setText(DateFormat.getTimeFormat(this).format(now));
 
         String date = new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(now);
