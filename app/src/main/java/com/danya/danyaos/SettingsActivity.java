@@ -20,7 +20,7 @@ import android.widget.TextView;
 /** Настройки ZENX OS. */
 public class SettingsActivity extends Activity {
     private static final String BUILDS_URL =
-            "https://github.com/danbobrov2013-prog/danyaos/actions";
+            "https://github.com/danbobrov2013-prog/danyaos/releases/latest";
     private SharedPreferences prefs;
 
     @Override
