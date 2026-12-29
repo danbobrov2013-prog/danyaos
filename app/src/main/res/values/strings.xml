@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbit OS</string>
+    <string name="app_name">ZENX OS</string>
     <string name="open_drawer">Все приложения</string>
     <string name="open_settings">Настройки</string>
     <string name="drawer_title">Все приложения</string>
@@ -12,7 +12,7 @@
     <string name="battery_unknown">Батарея: нет данных</string>
     <string name="launch_failed">Не удалось запустить приложение</string>
     <string name="app_info_failed">Сведения о приложении недоступны</string>
-    <string name="settings_title">Настройки Orbit OS</string>
+    <string name="settings_title">Настройки ZENX OS</string>
     <string name="settings_columns">Колонок в сетке</string>
     <string name="settings_date">Показывать дату</string>
     <string name="settings_battery">Показывать батарею</string>
