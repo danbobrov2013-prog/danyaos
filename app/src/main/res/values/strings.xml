@@ -13,8 +13,17 @@
     <string name="launch_failed">Не удалось запустить приложение</string>
     <string name="app_info_failed">Сведения о приложении недоступны</string>
     <string name="settings_title">Настройки ZENX OS</string>
+    <string name="settings_subtitle">Настрой оболочку под себя</string>
+    <string name="settings_display">Главный экран</string>
     <string name="settings_columns">Колонок в сетке</string>
     <string name="settings_date">Показывать дату</string>
     <string name="settings_battery">Показывать батарею</string>
-    <string name="settings_system">Настройки Android</string>
+    <string name="settings_accent">Цвет акцента</string>
+    <string name="accent_cyan">Лазурный</string>
+    <string name="accent_violet">Фиолетовый</string>
+    <string name="accent_green">Зелёный</string>
+    <string name="settings_system_section">Система</string>
+    <string name="settings_optimization_note">ZENX OS обновляет часы и уровень батареи раз в 30 секунд вместо постоянного обновления каждую секунду. Это уменьшает лишнюю работу интерфейса.</string>
+    <string name="settings_system">Открыть настройки Android</string>
+    <string name="settings_reset">Сбросить настройки ZENX OS</string>
 </resources>
