@@ -22,6 +22,7 @@ public class AppDrawerActivity extends Activity implements AppAdapter.Listener {
     private AppAdapter adapter;
     private TextView statusView;
     private String query = "";
+    private boolean appsLoaded = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,6 +62,7 @@ public class AppDrawerActivity extends Activity implements AppAdapter.Listener {
             }
             allApps.clear();
             allApps.addAll(apps);
+            appsLoaded = true;
             applyFilter();
         });
     }
@@ -75,7 +77,13 @@ public class AppDrawerActivity extends Activity implements AppAdapter.Listener {
         adapter.submit(filtered);
 
         if (filtered.isEmpty()) {
-            statusView.setText(allApps.isEmpty() ? R.string.loading : R.string.nothing_found);
+            if (!appsLoaded) {
+                statusView.setText(R.string.loading);
+            } else if (query.isEmpty()) {
+                statusView.setText(R.string.no_apps);
+            } else {
+                statusView.setText(R.string.nothing_found);
+            }
             statusView.setVisibility(View.VISIBLE);
         } else {
             statusView.setVisibility(View.GONE);
