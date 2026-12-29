@@ -18,12 +18,19 @@
     <string name="settings_columns">Колонок в сетке</string>
     <string name="settings_date">Показывать дату</string>
     <string name="settings_battery">Показывать батарею</string>
+    <string name="settings_icon_size">Размер иконок</string>
+    <string name="icon_small">Маленький</string>
+    <string name="icon_medium">Средний</string>
+    <string name="icon_large">Крупный</string>
     <string name="settings_accent">Цвет акцента</string>
     <string name="accent_cyan">Лазурный</string>
     <string name="accent_violet">Фиолетовый</string>
     <string name="accent_green">Зелёный</string>
     <string name="settings_system_section">Система</string>
-    <string name="settings_optimization_note">ZENX OS обновляет часы и уровень батареи раз в 30 секунд вместо постоянного обновления каждую секунду. Это уменьшает лишнюю работу интерфейса.</string>
+    <string name="settings_optimization_note">Часы обновляются раз в 30 секунд, а список приложений загружается в фоновом потоке. Это сокращает лишнюю работу интерфейса.</string>
     <string name="settings_system">Открыть настройки Android</string>
     <string name="settings_reset">Сбросить настройки ZENX OS</string>
+    <string name="settings_updates">Обновления ZENX OS</string>
+    <string name="settings_updates_note">Здесь доступны сборки проекта. Открой страницу загрузок, выбери последний APK в разделе Artifacts и установи его. Android может запросить разрешение на установку приложений из этого источника.</string>
+    <string name="settings_download_update">Открыть загрузки APK</string>
 </resources>
